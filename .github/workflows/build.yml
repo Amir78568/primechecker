@@ -1,31 +1,23 @@
-name: Build Prime Checker APK
+name: Prime Checker APK
 
-on:
-workflow_dispatch:
-push:
-branches:
-- main
-
-permissions:
-contents: read
+on: [push, workflow_dispatch]
 
 jobs:
 build:
-name: Build Android APK
 runs-on: ubuntu-22.04
 timeout-minutes: 90
 
 steps:
-  - name: Checkout project
+  - name: Checkout
     uses: actions/checkout@v4
 
-  - name: Setup Java
+  - name: Install Java
     uses: actions/setup-java@v4
     with:
       distribution: temurin
       java-version: '17'
 
-  - name: Setup Python
+  - name: Install Python
     uses: actions/setup-python@v5
     with:
       python-version: '3.10'
@@ -33,26 +25,20 @@ steps:
   - name: Install dependencies
     run: |
       sudo apt-get update
-      sudo apt-get install -y \
-        git zip unzip \
-        openjdk-17-jdk \
-        autoconf automake autopoint gettext \
-        libtool pkg-config \
-        zlib1g-dev libncurses5-dev \
-        libncursesw5-dev libtinfo5 \
+      sudo apt-get install -y git zip unzip \
+        openjdk-17-jdk autoconf automake \
+        libtool pkg-config zlib1g-dev \
+        libncurses5-dev libncursesw5-dev \
         cmake libffi-dev libssl-dev \
         libltdl-dev
 
   - name: Install Buildozer
     run: |
       python -m pip install --upgrade pip
-      python -m pip install buildozer Cython==0.29.34 virtualenv
+      python -m pip install buildozer==1.5.0 Cython==0.29.36 virtualenv
 
   - name: Build APK
-    env:
-      P4A_IS_ANSWERED: "1"
-    run: |
-      buildozer -v android debug
+    run: buildozer -v android debug
 
   - name: Upload APK
     uses: actions/upload-artifact@v4
