@@ -1,6 +1,7 @@
 [app]
 
 title = Prime Number Checker
+
 package.name = primechecker
 package.domain = org.amirali
 
@@ -18,7 +19,9 @@ android.permissions =
 
 android.api = 35
 android.minapi = 23
-android.archs = arm64-v8a, armeabi-v7a
+android.ndk = 28c
+
+p4a.branch = master
 
 [buildozer]
 
